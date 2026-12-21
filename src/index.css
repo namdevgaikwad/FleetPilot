@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import 'tailwindcss';
+@import 'leaflet/dist/leaflet.css';
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --color-primary: #2563eb;
+  --color-primary-fg: #ffffff;
+  --color-fleet-navy: #0f172a;
+  --color-fleet-emerald: #10b981;
+  --color-fleet-amber: #f59e0b;
+  --color-fleet-red: #ef4444;
+  --color-fleet-saffron: #f97316;
+  --color-fleet-indigo: #6366f1;
+}
+
+:root {
+  --bg: #ffffff;
+  --fg: #0f172a;
+  --card: #f8fafc;
+  --card-border: #e2e8f0;
+  --sidebar: #0f172a;
+  --header-h: 57px; /* shared by Topbar and the sidebar logo header so their dividers line up */
+  --sidebar-fg: #94a3b8;
+  --sidebar-active: #2563eb;
+  --sidebar-hover: #1e293b;
+  --primary: #2563eb;
+  --primary-fg: #ffffff;
+  --muted: #f1f5f9;
+  --muted-fg: #64748b;
+  --border: #e2e8f0;
+  --ring: #2563eb;
+  --emerald: #10b981;
+  --amber: #f59e0b;
+  --red: #ef4444;
+  --saffron: #f97316;
+}
+
+.dark {
+  --bg: #0f172a;
+  --fg: #f1f5f9;
+  --card: #1e293b;
+  --card-border: #334155;
+  --sidebar: #080f1e;
+  --sidebar-fg: #94a3b8;
+  --sidebar-active: #3b82f6;
+  --sidebar-hover: #1e293b;
+  --primary: #3b82f6;
+  --primary-fg: #ffffff;
+  --muted: #1e293b;
+  --muted-fg: #64748b;
+  --border: #334155;
+  --ring: #3b82f6;
+  --emerald: #10b981;
+  --amber: #f59e0b;
+  --red: #ef4444;
+  --saffron: #f97316;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 14px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted-fg); }
+
+/* Leaflet overrides */
+.leaflet-container {
+  font-family: var(--font-sans) !important;
+  background: #1a2744;
+}
+.leaflet-control-zoom a {
+  background: var(--card) !important;
+  color: var(--fg) !important;
+  border-color: var(--border) !important;
+}
+.leaflet-popup-content-wrapper {
+  background: var(--card) !important;
+  color: var(--fg) !important;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+.leaflet-popup-tip { background: var(--card) !important; }
+
+/* Custom vehicle markers */
+.vehicle-marker-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s ease;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-12px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4); }
+  70% { box-shadow: 0 0 0 8px rgba(37, 99, 235, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+}
+
+.fade-in { animation: fadeIn 0.2s ease; }
+.slide-in { animation: slideIn 0.2s ease; }
+.pulse-ring { animation: pulse-ring 2s infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Contain Leaflet's internal z-indexes (panes 400-700, controls up to 1000) so the map
+   never draws above the Copilot, Demo and Notification panels or top-bar dropdowns. */
+.leaflet-container { isolation: isolate; }
+
+/* Sidebar collapse transition */
+.sidebar-width { transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+
+/* Brand logo: drawn as a proportional SVG (see BrandLogo.tsx), so no crop windows are needed. */
+.brand-logo { pointer-events: none; }
+
+/* Table styles */
+table { border-collapse: collapse; width: 100%; }
+thead th { font-weight: 500; color: var(--muted-fg); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* Focus ring */
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Truck-art decorative border pattern */
+.truck-art-border {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--saffron) 0px, var(--saffron) 4px,
+    transparent 4px, transparent 12px,
+    var(--primary) 12px, var(--primary) 16px,
+    transparent 16px, transparent 24px
+  );
+  height: 3px;
+}

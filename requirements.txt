@@ -1,0 +1,6 @@
+fastapi
+uvicorn[standard]
+pandas
+pandera[pandas]
+sqlalchemy
+psycopg2-binary
