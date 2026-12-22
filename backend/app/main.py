@@ -1,3 +1,5 @@
+from app.database.connection import Base, engine
+from app.database import models
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -31,3 +33,7 @@ def home():
 @app.get("/health")
 def health():
     return {"status": "healthy"}
+
+@app.on_event("startup")
+def initialize_database():
+    Base.metadata.create_all(bind=engine)
